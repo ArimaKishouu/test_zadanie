@@ -10,7 +10,10 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
     if session.config.option.collectonly:
         return
 
-    results = Path(session.config.option.allure_report_dir)
+    report_dir = session.config.option.allure_report_dir
+    if not report_dir:
+        return
+    results = Path(report_dir)
     if not results.is_absolute():
         results = session.config.rootpath / results
     if not any(results.glob("*-result.json")):

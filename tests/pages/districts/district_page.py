@@ -36,11 +36,19 @@ class DistrictPage:
         return self.page.get_by_role("dialog").locator(loc.SAVE)
 
     def fill(self, name: str, number: str) -> None:
-        self.name_input.fill(name)
-        self.number_input.fill(number)
+        for _ in range(3):
+            if self.name_input.input_value() != name:
+                self.name_input.fill(name)
+            if self.number_input.input_value() != number:
+                self.number_input.fill(number)
+            if self.name_input.input_value() == name and self.number_input.input_value() == number:
+                return
 
     def save(self) -> None:
+        dialog = self.page.get_by_role("dialog")
+        expect(self.save_button).to_be_enabled()
         self.save_button.click()
+        expect(dialog).to_be_hidden(timeout=30_000)
 
     def cancel(self) -> None:
         self.page.get_by_role("button", name=loc.CANCEL, exact=True).click()
@@ -49,8 +57,10 @@ class DistrictPage:
         self.owned_names.append(name)
         self.open_create()
         self.fill(name, number)
+        expect(self.name_input).to_have_value(name)
+        expect(self.number_input).to_have_value(number)
         self.save()
-        expect(self.row(name)).to_be_visible()
+        expect(self.row(name)).to_be_visible(timeout=15_000)
 
     def row(self, name: str) -> Locator:
         return self.page.locator(loc.ROW).filter(

@@ -42,4 +42,8 @@ $env:TEST_PASSWORD = "ваш_пароль"
 python -m pytest
 ```
 
-Тесты открывают окно браузера. Результаты Allure сохраняются в `allure-results/`. Для автоматического создания HTML-отчёта дополнительно установите [Allure Report CLI](https://allurereport.org/docs/install/); Python-пакет `allure-pytest` уже указан в `requirements.txt`.
+Эти переменные действуют только в текущем окне терминала. В новом окне их нужно задать снова. PyCharm не получает переменные, заданные в терминале, при запуске тестов кнопкой **Run**.
+
+Для запуска через PyCharm откройте **Run → Edit Configurations…**, выберите конфигурацию **pytest** и добавьте `TEST_USERNAME` и `TEST_PASSWORD` в поле **Environment variables**. Сохраните конфигурацию и запускайте тесты через неё. При запуске через правый клик PyCharm может создать новую временную конфигурацию без этих переменных.
+
+Тесты открывают окно браузера. Результаты Allure сохраняются в `allure-results/`. Если Allure установлен, можно выполнить `allure open allure-report` Python-пакет `allure-pytest` уже указан в `requirements.txt`.
